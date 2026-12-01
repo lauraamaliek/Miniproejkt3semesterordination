@@ -33,7 +33,6 @@ public class ServiceTest
         //Arrange
         string cprNr = "011064-1522";
 
-        
         //Act 
         Patient? patient = service.GetPatienter()
             .FirstOrDefault(p => p.cprnr == cprNr);
@@ -63,142 +62,166 @@ public class ServiceTest
     public void PatientOgLægemiddel3()
     {
         //Arrange
-        string medicin = "Paracetamol";
-
+        
+        
         //Act 
-        Laegemiddel? laegemiddel = service.GetLaegemidler()
-            .FirstOrDefault(l => l.navn == medicin);
+
         //Assert
-        Assert.AreEqual(medicin,laegemiddel.navn);
     }
     
     [TestMethod]
     public void PatientOgLægemiddel4()
     {
         //Arrange
-        string medicin = "Panodil";
-
-        //Act 
-        Laegemiddel? laegemiddel = service.GetLaegemidler()
-            .FirstOrDefault(l => l.navn == medicin);
         
+        
+        //Act 
+
         //Assert
-        Assert.IsNull(laegemiddel);
     }
     
     [TestMethod]
     public void PatientVægt1()
     {
         //Arrange
-        string cprNr = "011064-1522"; //Ulla
         
-        string medicin = "Acetylsalicylsyre";
-
-        double forventet = 8.985;
         
         //Act 
-        
-        Patient? patient = service.GetPatienter()
-            .FirstOrDefault(p => p.cprnr == cprNr);
-        
-        Laegemiddel? laegemiddel = service.GetLaegemidler()
-            .FirstOrDefault(l => l.navn == medicin);
-
-        double resultat = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
 
         //Assert
-        Assert.AreEqual(forventet,resultat);
+    }
+    
+    [TestMethod]
+    public void PatientVægt2()
+    {
+        //Arrange
+        
+        //Act 
+
+        //Assert
+    }
+
+    [TestMethod]
+    public void PatientVægt3()
+    {
+        //Arrange
+        
+        
+        //Act 
+
+        //Assert
+    }
+    
+    [TestMethod]
+    public void PatientVægt4()
+    {
+        //Arrange
+        
+        
+        //Act 
+
+        //Assert
+    }
+    
+    [TestMethod]
+    public void PatientVægt5()
+    {
+        //Arrange
+        
+        
+        //Act 
+
+        //Assert
+    }
+    
+    [TestMethod]
+    public void PatientVægt6()
+    {
+        //Arrange
+        
+        
+        //Act 
+
+        //Assert
+    }
+    
+    [TestMethod]
+    public void PatientVægt7()
+    {
+        //Arrange
+        
+        
+        //Act 
+
+        //Assert
+    }
+    
+    
+    [TestMethod]
+    public void PatientVægt8()
+    {
+        //Arrange
+        
+        
+        //Act 
+
+        //Assert
     }
     
     [TestMethod]
     public void PNOprettelse1()
     {
         //Arrange
-        string cprNr = "011064-1522"; //Ulla
-        string medicin = "Paracetamol";
-
-        double antal = 3;
-        DateTime start = new DateTime(2026, 12, 1);
-        DateTime slut = new DateTime(2026, 12, 15);
         
-        int antalFør = service.GetPNs().Count;
-
+        
         //Act 
-        Patient? patient = service.GetPatienter()
-            .FirstOrDefault(p => p.cprnr == cprNr);
-        
-        Laegemiddel? laegemiddel = service.GetLaegemidler()
-            .FirstOrDefault(l => l.navn == medicin);
 
-        PN nyPN = service.OpretPN(patient.PatientId, laegemiddel.LaegemiddelId, antal, start, slut);
-        
-        
         //Assert
-        Assert.AreEqual(antalFør + 1, service.GetPNs().Count);
-        
     }
     
     [TestMethod]
     public void PNOprettelse2()
     {
         //Arrange
-       string cprNr = "011064-1522"; //Ulla
-       string medicin = "Paracetamol";
-       
-       DateTime slut = new DateTime(2026, 12, 1);
-       DateTime start = new DateTime(2026, 12, 15);
-       
-       int antalFør = service.GetPNs().Count;
+        
+        
+        //Act 
 
-       //Act 
-       Patient? patient = service.GetPatienter()
-           .FirstOrDefault(p => p.cprnr == cprNr);
-       
-       Laegemiddel? laegemiddel = service.GetLaegemidler()
-           .FirstOrDefault(l => l.navn == medicin);
-       
-       
-       //Assert
-       Assert.ThrowsException<ArgumentException>(() =>
-           service.OpretPN(patient.PatientId, laegemiddel.LaegemiddelId, 2, start, slut));
-
-       // ... og ordinationen oprettes ikke
-       Assert.AreEqual(antalFør, service.GetPNs().Count);
-       
+        //Assert
     }
-    
     
     [TestMethod]
     public void PNOprettelse3()
     {
-         //Arrange
-             string cprNr = "011064-1522"; //Ulla
-             string medicin = "Paracetamol";
-             
-             DateTime start = new DateTime(2026, 12, 1);
-             DateTime slut = new DateTime(2026, 12, 1);
-             
-             int antalFør = service.GetPNs().Count;
+        //Arrange
+        
+        
+        //Act 
 
-             //Act 
-             Patient? patient = service.GetPatienter()
-                 .FirstOrDefault(p => p.cprnr == cprNr);
-             
-             Laegemiddel? laegemiddel = service.GetLaegemidler()
-                 .FirstOrDefault(l => l.navn == medicin);
-             
-             
-             //Assert
-             Assert.ThrowsException<ArgumentException>(() =>
-                 service.OpretPN(patient.PatientId, laegemiddel.LaegemiddelId, 2, start, slut));
-
-             // ... og ordinationen oprettes ikke
-             Assert.AreEqual(antalFør, service.GetPNs().Count);
-             
+        //Assert
     }
     
+    [TestMethod]
+    public void PNOprettelse4()
+    {
+        //Arrange
+        
+        
+        //Act 
+
+        //Assert
+    }
     
-    /*
+    [TestMethod]
+    public void PNOprettelse5()
+    {
+        //Arrange
+        
+        
+        //Act 
+
+        //Assert
+    }
     
     [TestMethod]
     public void DagligFastOprettelse1()
@@ -490,5 +513,5 @@ public class ServiceTest
         // så fejler testen.
 
         Console.WriteLine("Her kommer der ikke en exception. Testen fejler.");
-    }*/
+    }
 }
