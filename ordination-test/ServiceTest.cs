@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+
 namespace ordination_test;
 
 using Microsoft.EntityFrameworkCore;
@@ -198,297 +200,367 @@ public class ServiceTest
     }
     
     
-    /*
+    
     
     [TestMethod]
     public void DagligFastOprettelse1()
     {
-        //Arrange
-        
-        
-        //Act 
+         //Arrange
+              string cprNr = "011064-1522"; //Ulla
+              string medicin = "Paracetamol";
+              
+              DateTime start = new DateTime(2026, 12, 1);
+              DateTime slut = new DateTime(2026, 12, 15);
 
-        //Assert
+              double morgen = 1;
+              double middag = 1;
+              double aften = 1;
+              double nat = 1;
+
+              //Act 
+              Patient? patient = service.GetPatienter()
+                  .FirstOrDefault(p => p.cprnr == cprNr);
+              
+              Laegemiddel? laegemiddel = service.GetLaegemidler()
+                  .FirstOrDefault(l => l.navn == medicin);
+
+              DagligFast nyDagligFast = service.OpretDagligFast(
+                  patient.PatientId, laegemiddel.LaegemiddelId,morgen,middag,aften,nat,start,slut);
+
+
+              //Assert
+              Assert.AreEqual(start, nyDagligFast.startDen);
+              Assert.AreEqual(slut, nyDagligFast.slutDen);
+
     }
     
+     
     [TestMethod]
     public void DagligFastOprettelse2()
     {
         //Arrange
-        
-        
-        //Act 
+       string cprNr = "011064-1522"; //Ulla
+       string medicin = "Paracetamol";
+       
+       DateTime start = new DateTime(2026, 12, 1);
+       DateTime slut = new DateTime(2026, 12, 15);
 
-        //Assert
+       double morgen = 2;
+       double middag = 1;
+       double aften = 1;
+       double nat = 0;
+
+       //Act 
+       Patient? patient = service.GetPatienter()
+           .FirstOrDefault(p => p.cprnr == cprNr);
+       
+       Laegemiddel? laegemiddel = service.GetLaegemidler()
+           .FirstOrDefault(l => l.navn == medicin);
+
+       DagligFast nyDagligFast = service.OpretDagligFast(
+           patient.PatientId, laegemiddel.LaegemiddelId,morgen,middag,aften,nat,start,slut);
+
+
+       //Assert
+       Assert.AreEqual(morgen, nyDagligFast.MorgenDosis.antal);
+       Assert.AreEqual(middag, nyDagligFast.MiddagDosis.antal);
+       Assert.AreEqual(aften, nyDagligFast.AftenDosis.antal);
+       Assert.AreEqual(nat, nyDagligFast.NatDosis.antal);
     }
+    
+   
     
     [TestMethod]
     public void DagligFastOprettelse3()
     {
-        //Arrange
-        
-        
-        //Act 
+           //Arrange
+           string cprNr = "011064-1522"; //Ulla
+           string medicin = "Paracetamol";
+           
+           DateTime start = new DateTime(2026, 12, 1);
+           DateTime slut = new DateTime(2026, 12, 15);
 
-        //Assert
+           double morgen = 0;
+           double middag = 0;
+           double aften = 0;
+           double nat = 0;
+
+           //Act 
+           Patient? patient = service.GetPatienter()
+               .FirstOrDefault(p => p.cprnr == cprNr);
+           
+           Laegemiddel? laegemiddel = service.GetLaegemidler()
+               .FirstOrDefault(l => l.navn == medicin);
+
+           DagligFast nyDagligFast = service.OpretDagligFast(
+               patient.PatientId, laegemiddel.LaegemiddelId,morgen,middag,aften,nat,start,slut);
+
+
+           //Assert
+           Assert.AreEqual(morgen, nyDagligFast.MorgenDosis.antal);
+           Assert.AreEqual(middag, nyDagligFast.MiddagDosis.antal);
+           Assert.AreEqual(aften, nyDagligFast.AftenDosis.antal);
+           Assert.AreEqual(nat, nyDagligFast.NatDosis.antal);
     }
     
-    [TestMethod]
-    public void DagligFastOprettelse4()
-    {
-        //Arrange
-        
-        
-        //Act 
-
-        //Assert
-    }
     
-    [TestMethod]
-    public void DagligFastOprettelse5()
-    {
-        //Arrange
-        
-        
-        //Act 
+    /*
+   [TestMethod]
+   public void DagligFastOprettelse4()
+   {
+       //Arrange
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligFastOprettelse6()
-    {
-        //Arrange
-        
-        
-        //Act 
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligFastOprettelse7()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Act
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligSkævOprettelse1()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Assert
+   }
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligSkævOprettelse2()
-    {
-        //Arrange
-        
-        
-        //Act 
+   [TestMethod]
+   public void DagligFastOprettelse5()
+   {
+       //Arrange
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligSkævOprettelse3()
-    {
-        //Arrange
-        
-        
-        //Act 
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligSkævOprettelse4()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Act
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligSkævOprettelse5()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Assert
+   }
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligSkævOprettelse6()
-    {
-        //Arrange
-        
-        
-        //Act 
+   [TestMethod]
+   public void DagligFastOprettelse6()
+   {
+       //Arrange
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligSkævOprettelse7()
-    {
-        //Arrange
-        
-        
-        //Act 
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void DagligSkævOprettelse8()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Act
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void KontrolAfDosis1()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Assert
+   }
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void KontrolAfDosis2()
-    {
-        //Arrange
-        
-        
-        //Act 
+   [TestMethod]
+   public void DagligFastOprettelse7()
+   {
+       //Arrange
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void KontrolAfDosis3()
-    {
-        //Arrange
-        
-        
-        //Act 
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void KontrolAfDosis4()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Act
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void KontrolAfDosis5()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Assert
+   }
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void AfslutOprettelse1()
-    {
-        //Arrange
-        
-        
-        //Act 
+   [TestMethod]
+   public void DagligSkævOprettelse1()
+   {
+       //Arrange
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void AfslutOprettelse2()
-    {
-        //Arrange
-        
-        
-        //Act 
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void AfslutOprettelse3()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Act
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void AfslutOprettelse4()
-    {
-        //Arrange
-        
-        
-        //Act 
+       //Assert
+   }
 
-        //Assert
-    }
-    
-    [TestMethod]
-    public void OpretDagligFast()
-    {
-        Patient patient = service.GetPatienter().First();
-        Laegemiddel lm = service.GetLaegemidler().First();
+   [TestMethod]
+   public void DagligSkævOprettelse2()
+   {
+       //Arrange
 
-        Assert.AreEqual(1, service.GetDagligFaste().Count());
 
-        service.OpretDagligFast(patient.PatientId, lm.LaegemiddelId,
-            2, 2, 1, 0, DateTime.Now, DateTime.Now.AddDays(3));
+       //Act
 
-        Assert.AreEqual(2, service.GetDagligFaste().Count());
-    }
-    
+       //Assert
+   }
 
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void TestAtKodenSmiderEnException()
-    {
-        // Herunder skal man så kalde noget kode,
-        // der smider en exception.
+   [TestMethod]
+   public void DagligSkævOprettelse3()
+   {
+       //Arrange
 
-        // Hvis koden _ikke_ smider en exception,
-        // så fejler testen.
 
-        Console.WriteLine("Her kommer der ikke en exception. Testen fejler.");
-    }*/
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void DagligSkævOprettelse4()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void DagligSkævOprettelse5()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void DagligSkævOprettelse6()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void DagligSkævOprettelse7()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void DagligSkævOprettelse8()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void KontrolAfDosis1()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void KontrolAfDosis2()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void KontrolAfDosis3()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void KontrolAfDosis4()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void KontrolAfDosis5()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void AfslutOprettelse1()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void AfslutOprettelse2()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void AfslutOprettelse3()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void AfslutOprettelse4()
+   {
+       //Arrange
+
+
+       //Act
+
+       //Assert
+   }
+
+   [TestMethod]
+   public void OpretDagligFast()
+   {
+       Patient patient = service.GetPatienter().First();
+       Laegemiddel lm = service.GetLaegemidler().First();
+
+       Assert.AreEqual(1, service.GetDagligFaste().Count());
+
+       service.OpretDagligFast(patient.PatientId, lm.LaegemiddelId,
+           2, 2, 1, 0, DateTime.Now, DateTime.Now.AddDays(3));
+
+       Assert.AreEqual(2, service.GetDagligFaste().Count());
+   }
+
+
+   [TestMethod]
+   [ExpectedException(typeof(ArgumentNullException))]
+   public void TestAtKodenSmiderEnException()
+   {
+       // Herunder skal man så kalde noget kode,
+       // der smider en exception.
+
+       // Hvis koden _ikke_ smider en exception,
+       // så fejler testen.
+
+       Console.WriteLine("Her kommer der ikke en exception. Testen fejler.");
+   }*/
 }
