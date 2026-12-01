@@ -819,18 +819,38 @@ public class ServiceTest
 
        //Assert
    }
-
+*/
    [TestMethod]
    public void AfslutOprettelse3()
    {
-       //Arrange
+          //Arrange
+       string cprNr = "011064-1522"; //Ulla
+       string medicin = "Paracetamol";
 
+       DateTime start = new DateTime(2026, 12, 1);
+       DateTime slut = new DateTime(2026, 12, 15);
 
-       //Act
+       Dosis[] doser =
+       { 
+           new Dosis(new DateTime(2026,12,1,8,0,0),2)
+       };
+       //Act 
+       Patient? patient = service.GetPatienter()
+           .FirstOrDefault(p => p.cprnr == cprNr);
+
+       Laegemiddel? laegemiddel = service.GetLaegemidler()
+           .FirstOrDefault(l => l.navn == medicin);
+
+       DagligSkæv nyDagligSkæv = service.OpretDagligSkaev(
+           patient.PatientId, laegemiddel.LaegemiddelId, doser, start, slut);
+
 
        //Assert
+       Assert.AreEqual(1,nyDagligSkæv.doser.Count);
+       Assert.AreEqual(2,nyDagligSkæv.doser[0].antal);
+       Assert.AreEqual(8,nyDagligSkæv.doser[0].tid.Hour);
    }
-
+/*
    [TestMethod]
    public void AfslutOprettelse4()
    {
