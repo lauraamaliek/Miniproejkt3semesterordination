@@ -95,4 +95,25 @@ public class ApiService
         AnbefaletDosisDTO record = JsonSerializer.Deserialize<AnbefaletDosisDTO>(json)!;
         return record;
     }
+    
+    public async Task<bool> ErDosisOverAnbefalet(
+        int patientId,
+        int laegemiddelId,
+        Dosis[] doser)
+    {
+        string url = $"{baseAPI}patienter/{patientId}/kontrollerDosis";
+
+        DagligSkaevDTO dto = new(
+            patientId,
+            laegemiddelId,
+            doser,
+            DateTime.Now,
+            DateTime.Now.AddDays(1));
+
+        HttpResponseMessage res = await http.PostAsJsonAsync(url, dto);
+
+        res.EnsureSuccessStatusCode();
+
+        return await res.Content.ReadFromJsonAsync<bool>();
+    }
 }

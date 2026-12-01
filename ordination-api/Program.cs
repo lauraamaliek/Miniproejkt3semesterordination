@@ -105,4 +105,16 @@ app.MapPost("/api/patienter/{id}/beregnAnbefaletDosisPerDøgn", (DataService ser
     return Results.Ok(response);
 });
 
+app.MapPost("/api/patienter/{id}/kontrollerDosis", 
+    (DataService service, int id, DagligSkaevDTO dto) =>
+    {
+        bool dosisOverAnbefalet = service.ErDosisOverAnbefalet(
+            id,
+            dto.laegemiddelId,
+            dto.doser
+        );
+
+        return Results.Ok(dosisOverAnbefalet);
+    });
+
 app.Run();

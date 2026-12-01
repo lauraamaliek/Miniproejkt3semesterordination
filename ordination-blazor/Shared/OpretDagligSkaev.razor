@@ -72,8 +72,14 @@
     <div class="row mt-4">   
         <div class="form-group row">
             <div class="col-sm-8">
-            <button class="btn btn-primary" @onclick="Opret">Opret ordination</button>
-            <button class="btn btn-secondary" @onclick="() => onFortryd?.Invoke()">Fortryd</button>
+                @if (!string.IsNullOrEmpty(DosisAdvarsel))
+                {
+                    <div class="alert alert-warning">
+                        @DosisAdvarsel
+                    </div>
+                }
+                <button class="btn btn-primary" @onclick="Opret">Opret ordination</button>
+                <button class="btn btn-secondary" @onclick="() => onFortryd?.Invoke()">Fortryd</button>
             </div>
         </div>
     </div>
@@ -98,15 +104,41 @@
 
     private TimeOnly Tid { get; set; }
     private int Antal { get; set; }
+    
+    private string? DosisAdvarsel { get; set; }
 
-    private async void Opret() {
-        if (Patient == null || laegemiddel == null) {
+    private async Task Opret()
+    {
+        if (Patient == null || laegemiddel == null)
+        {
             return;
         }
-        Console.WriteLine("Opret");
-        var ordination = await apiService.OpretDagligSkaev(Patient.id, laegemiddel.LaegemiddelId, doser.ToArray(), StartDato, SlutDato);
-        Console.WriteLine("Oprettet!");
-        Console.WriteLine(ordination);
+
+        // Kontroller dosis gennem ApiService og DataService
+        bool dosisOverAnbefalet = await apiService.ErDosisOverAnbefalet(
+            Patient.id,
+            laegemiddel.LaegemiddelId,
+            doser.ToArray());
+
+        // Vis advarsel, hvis dosis overskrider anbefalingen
+        if (dosisOverAnbefalet)
+        {
+            DosisAdvarsel = $"Advarsel! Den samlede dosis overstiger " +
+                            $"den anbefalede dosis på {AnbefaletDosisPerDøgnRounded}.";
+        }
+        else
+        {
+            DosisAdvarsel = null;
+        }
+
+        // Opret ordinationen
+        var ordination = await apiService.OpretDagligSkaev(
+            Patient.id,
+            laegemiddel.LaegemiddelId,
+            doser.ToArray(),
+            StartDato,
+            SlutDato);
+
         onDone?.Invoke($"Oprettet Daglig Skæv ordination for {Patient.navn}!");
     }
 
