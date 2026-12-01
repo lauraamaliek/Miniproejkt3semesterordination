@@ -1,5 +1,6 @@
 using System.ComponentModel.Design;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ordination_test;
 
@@ -727,29 +728,76 @@ public class ServiceTest
        Assert.IsTrue(resultat);
    }
 
-   /*
+   
    [TestMethod]
    public void KontrolAfDosis4()
    {
        //Arrange
-
+       string cprNr = "011064-1522"; //Ulla
+       string medicin = "Paracetamol";
+       
+       DateTime slut = new DateTime(2026, 12, 15);
+       DateTime start = new DateTime(2026, 12, 1);
+       
+       double dosis = 10;
+       Dosis[] doser =
+       { 
+           new Dosis(new DateTime(2026,12,1,8,0,0),dosis),
+           new Dosis(new DateTime(2026,12,1,12,0,0),dosis),
+           new Dosis(new DateTime(2026,12,1,16,0,0),dosis)
+       };
 
        //Act
+       Patient? patient = service.GetPatienter()
+           .FirstOrDefault(p => p.cprnr == cprNr);
+
+       Laegemiddel? laegemiddel = service.GetLaegemidler()
+           .FirstOrDefault(l => l.navn == medicin);
+
+       double anbefalet = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
+
+       DagligSkæv resultat = service.OpretDagligSkaev(
+           patient.PatientId, laegemiddel.LaegemiddelId,doser,
+           start,slut);
+
+       double samletDosis = resultat.doser.Sum(d => d.antal);
 
        //Assert
+       
+       Assert.IsTrue(samletDosis<anbefalet);
    }
 
    [TestMethod]
    public void KontrolAfDosis5()
    {
        //Arrange
-
+       string cprNr = "011064-1522"; //Ulla
+       string medicin = "Paracetamol";
+       
+       double dosis = 30;
+       Dosis[] doser =
+       { 
+           new Dosis(new DateTime(2026,12,1,8,0,0),dosis),
+           new Dosis(new DateTime(2026,12,1,12,0,0),dosis),
+           new Dosis(new DateTime(2026,12,1,16,0,0),dosis)
+       };
 
        //Act
+       Patient? patient = service.GetPatienter()
+           .FirstOrDefault(p => p.cprnr == cprNr);
+
+       Laegemiddel? laegemiddel = service.GetLaegemidler()
+           .FirstOrDefault(l => l.navn == medicin);
+       
 
        //Assert
+       
+       bool overAnbefalet = service.ErDosisOverAnbefalet(patient.PatientId, laegemiddel.LaegemiddelId, doser);
+       
+       Assert.IsTrue(overAnbefalet);
+       
    }
-
+/*
    [TestMethod]
    public void AfslutOprettelse1()
    {
