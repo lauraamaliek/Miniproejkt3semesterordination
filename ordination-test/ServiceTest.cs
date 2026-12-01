@@ -615,31 +615,86 @@ public class ServiceTest
            service.OpretDagligSkaev(
                patient.PatientId, laegemiddel.LaegemiddelId, doser, start, slut));
    }
-/*
+
+   //KONTROL AF DOSIS
    
 
    [TestMethod]
    public void KontrolAfDosis1()
    {
        //Arrange
-
+       string cprNr = "011064-1522"; //Ulla
+       string medicin = "Paracetamol";
+       
+       DateTime slut = new DateTime(2026, 12, 15);
+       DateTime start = new DateTime(2026, 12, 1);
+       
+       double dosis = 1;
+       Dosis[] doser =
+       { 
+           new Dosis(new DateTime(2026,12,1,8,0,0),dosis),
+       };
 
        //Act
+       Patient? patient = service.GetPatienter()
+           .FirstOrDefault(p => p.cprnr == cprNr);
+
+       Laegemiddel? laegemiddel = service.GetLaegemidler()
+           .FirstOrDefault(l => l.navn == medicin);
+
+       double anbefalet = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
+
+       DagligSkæv resultat = service.OpretDagligSkaev(
+           patient.PatientId, laegemiddel.LaegemiddelId,doser,
+           start,slut);
 
        //Assert
+       
+       Assert.IsTrue(dosis<anbefalet);
+       Assert.AreEqual(dosis,resultat.doser.Sum(d=>d.antal));
+
    }
+   
 
    [TestMethod]
    public void KontrolAfDosis2()
    {
+      
        //Arrange
-
+       string cprNr = "011064-1522"; //Ulla
+       string medicin = "Paracetamol";
+       
+       DateTime slut = new DateTime(2026, 12, 15);
+       DateTime start = new DateTime(2026, 12, 1);
+       
+       double dosis = 89.85;
+       Dosis[] doser =
+       { 
+           new Dosis(new DateTime(2026,12,1,8,0,0),dosis),
+       };
 
        //Act
+       Patient? patient = service.GetPatienter()
+           .FirstOrDefault(p => p.cprnr == cprNr);
+
+       Laegemiddel? laegemiddel = service.GetLaegemidler()
+           .FirstOrDefault(l => l.navn == medicin);
+
+       double anbefalet = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
+
+       DagligSkæv resultat = service.OpretDagligSkaev(
+           patient.PatientId, laegemiddel.LaegemiddelId,doser,
+           start,slut);
 
        //Assert
+       
+       Assert.AreEqual(dosis,anbefalet);
+       Assert.AreEqual(dosis,resultat.doser.Sum(d=>d.antal));
+
    }
 
+   
+   /*
    [TestMethod]
    public void KontrolAfDosis3()
    {
