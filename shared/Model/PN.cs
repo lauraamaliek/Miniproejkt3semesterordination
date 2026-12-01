@@ -28,15 +28,27 @@ public class PN : Ordination {
 	    return false;
     }
 
-    public override double doegnDosis() {
+    public override double doegnDosis()
+    {
+	    double antalDage = antalDageMellemGivninger();
 
-	    double samletDøgnDosis = samletDosis()/antalDageMellemGivninger();
+	    if (antalDage == 0)
+	    {
+		    return 0;
+	    }
+
+	    double samletDøgnDosis = samletDosis() / antalDage;
 
 	    return samletDøgnDosis;
     }
 
     public double antalDageMellemGivninger()
     {
+	    if (dates.Count == 0)
+	    {
+		    return 0;
+	    }
+
 	    DateTime førsteDato = dates.Min(d => d.dato.Date);
 	    DateTime sidsteDato = dates.Max(d => d.dato.Date);
 
