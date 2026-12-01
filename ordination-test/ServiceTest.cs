@@ -705,7 +705,7 @@ public class ServiceTest
        DateTime slut = new DateTime(2026, 12, 15);
        DateTime start = new DateTime(2026, 12, 1);
        
-       double dosis = 89.85;
+       double dosis = 100;
        Dosis[] doser =
        { 
            new Dosis(new DateTime(2026,12,1,8,0,0),dosis),
@@ -720,14 +720,11 @@ public class ServiceTest
 
        double anbefalet = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
 
-       DagligSkæv resultat = service.OpretDagligSkaev(
-           patient.PatientId, laegemiddel.LaegemiddelId,doser,
-           start,slut);
+       bool resultat = service.ErDosisOverAnbefalet(patient.PatientId, laegemiddel.LaegemiddelId, doser);
 
        //Assert
        
-       Assert.AreEqual(dosis,anbefalet);
-       Assert.AreEqual(dosis,resultat.doser.Sum(d=>d.antal));
+       Assert.IsTrue(resultat);
    }
 
    /*
