@@ -284,5 +284,20 @@ public class DataService
         return patient.vaegt * faktor;
     }
 	
+    public bool ErDosisOverAnbefalet(
+        int patientId,
+        int laegemiddelId,
+        Dosis[] doser)
+    {
+        // Arrange: Find den anbefalede dosis
+        double anbefaletDosis = GetAnbefaletDosisPerDøgn(
+            patientId, laegemiddelId);
+
+        // Beregn den samlede mængde af alle doser
+        double samletDosis = doser.Sum(d => d.antal);
+
+        // Returner true, hvis dosis overskrides
+        return samletDosis > anbefaletDosis;
+    }
     
 }
