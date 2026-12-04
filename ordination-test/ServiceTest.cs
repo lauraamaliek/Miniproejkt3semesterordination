@@ -113,7 +113,137 @@ public class ServiceTest
         //Assert
         Assert.AreEqual(forventet, resultat);
     }
+    
+    [TestMethod]
+    public void PatientVægt2()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
 
+        string medicin = "Acetylsalicylsyre";
+
+        double forventet = 2.49;
+
+        //Act 
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        patient.vaegt = 24.9;
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        double resultat = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
+
+        //Assert
+        Assert.AreEqual(forventet, resultat);
+    }
+
+    [TestMethod]
+    public void PatientVægt3()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
+
+        string medicin = "Acetylsalicylsyre";
+
+        double forventet = 3.75;
+
+        //Act 
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        patient.vaegt = 25;
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        double resultat = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
+
+        //Assert
+        Assert.AreEqual(forventet, resultat);
+    }
+    
+    [TestMethod]
+    public void PatientVægt5()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
+
+        string medicin = "Acetylsalicylsyre";
+
+        double forventet = 18;
+
+        //Act 
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        patient.vaegt = 120;
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        double resultat = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
+
+        //Assert
+        Assert.AreEqual(forventet, resultat);
+    }
+    
+    [TestMethod]
+    public void PatientVægt6()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
+
+        string medicin = "Acetylsalicylsyre";
+
+        double forventet = 19.216;
+
+        //Act 
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        patient.vaegt = 120.1;
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        double resultat = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
+
+        //Assert
+        Assert.AreEqual(forventet, resultat);
+    }
+    
+    [TestMethod]
+    public void PatientVægt7()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
+
+        string medicin = "Acetylsalicylsyre";
+
+        double forventet = 21.6;
+
+        //Act 
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        patient.vaegt = 135;
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        double resultat = service.GetAnbefaletDosisPerDøgn(patient.PatientId, laegemiddel.LaegemiddelId);
+
+        //Assert
+        Assert.AreEqual(forventet, resultat);
+    }
+    
     [TestMethod]
     public void PNOprettelse1()
     {
