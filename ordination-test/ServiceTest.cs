@@ -30,7 +30,9 @@ public class ServiceTest
     {
         Assert.IsNotNull(service.GetPatienter());
     }
-
+    
+    //HENT PATIENT OG LÆGEMIDDEL
+    
     [TestMethod]
     public void GetPatienter_WhenPatientCPRExists_ReturnsMatchingPatient()
     {
@@ -90,6 +92,8 @@ public class ServiceTest
         Assert.IsNull(laegemiddel);
     }
 
+    //BEREGNING AF ANBEFALET DOSIS PR DØGN MED FORSKELLIGE VÆGTKLASSER
+    
     [TestMethod]
     public void GetAnbefaletDosisPerDøgn_WhenPatientWeighs59_9Kg_ReturnsExpected8_985()
     {
@@ -244,8 +248,10 @@ public class ServiceTest
         Assert.AreEqual(forventet, resultat);
     }
     
+    //OPRETTELSE AF PN ORDINATION 
+    
     [TestMethod]
-    public void PNOprettelse1()
+    public void OpretPN_WhenValidDatesAreProvided_CreatesPN()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -273,7 +279,7 @@ public class ServiceTest
     }
 
     [TestMethod]
-    public void PNOprettelse2()
+    public void OpretPN_WhenStartDateIsAfterEndDate_ThrowsArgumentException()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -303,7 +309,7 @@ public class ServiceTest
 
 
     [TestMethod]
-    public void PNOprettelse3()
+    public void OpretPN_WhenStartDateEqualsEndDate_ThrowsArgumentException()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -332,10 +338,10 @@ public class ServiceTest
     }
 
 
-
+//OPRETTELSE AF DAGLIGFAST ORDINATION 
 
     [TestMethod]
-    public void DagligFastOprettelse1()
+    public void OpretDagligFast_WhenValidDatesAreProvided_SetsStartAndEndDate()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -368,7 +374,7 @@ public class ServiceTest
 
 
     [TestMethod]
-    public void DagligFastOprettelse2()
+    public void OpretDagligFast_WhenDifferentDosesAreProvided_SetsAllDoseAmounts()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -403,7 +409,7 @@ public class ServiceTest
 
 
     [TestMethod]
-    public void DagligFastOprettelse3()
+    public void OpretDagligFast_WhenAllDosesAreZero_ReturnsZeroDailyDose()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -436,7 +442,7 @@ public class ServiceTest
 
 
     [TestMethod]
-    public void DagligFastOprettelse4()
+    public void OpretDagligFast_WhenAllDosesAreTwo_ReturnsDailyDoseOfEight()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -468,7 +474,7 @@ public class ServiceTest
 
 
    [TestMethod]
-   public void DagligFastOprettelse5()
+   public void OpretDagligFast_WhenStartDateIsAfterEndDate_ThrowsArgumentException()
    {
          //Arrange
          string cprNr = "011064-1522"; //Ulla
@@ -497,7 +503,7 @@ public class ServiceTest
    }
 
    [TestMethod]
-   public void DagligFastOprettelse6()
+   public void OpretDagligFast_WhenStartDateEqualsEndDate_ThrowsArgumentException()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -525,10 +531,10 @@ public class ServiceTest
                patient.PatientId, laegemiddel.LaegemiddelId, morgen, middag, aften, nat, start, slut));
    }
 
-   
+   //DAGLIG SKÆV ORDINATION
 
    [TestMethod]
-   public void DagligSkævOprettelse1()
+   public void OpretDagligSkaev_WhenValidDatesAreProvided_SetsStartAndEndDateWithEmptyDoseList()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -555,7 +561,7 @@ public class ServiceTest
 
    
    [TestMethod]
-   public void DagligSkævOprettelse2()
+   public void OpretDagligSkaev_EnDosis2EnhederKl8_CreatesDoseWithCorrectAmountAndTime()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -586,7 +592,7 @@ public class ServiceTest
    }
 
    [TestMethod]
-   public void DagligSkævOprettelse3()
+   public void OpretDagligSkaev_3DoserPå2_1_3EnhederKl8_12_16_CreatesAllDosesWithCorrectAmounts()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -622,7 +628,7 @@ public class ServiceTest
    
    
    [TestMethod]
-   public void DagligSkævOprettelse4()
+   public void OpretDagligSkaev_FlereForskelligeDoserOgTidspunkter_SetsCorrectDoseTimes()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -657,7 +663,7 @@ public class ServiceTest
    }
 
    [TestMethod]
-   public void DagligSkævOprettelse5()
+   public void OpretDagligSkaev_WhenDosesHaveSameTime_CreatesAllDoses()
    {
        string cprNr = "011064-1522"; //Ulla
        string medicin = "Paracetamol";
@@ -690,7 +696,7 @@ public class ServiceTest
    }
 
    [TestMethod]
-   public void DagligSkævOprettelse6()
+   public void OpretDagligSkaev_WhenStartDateIsAfterEndDate_ThrowsArgumentException()
    {
        string cprNr = "011064-1522"; //Ulla
        string medicin = "Paracetamol";
@@ -719,7 +725,7 @@ public class ServiceTest
    }
 
    [TestMethod]
-   public void DagligSkævOprettelse7()
+   public void OpretDagligSkaev_WhenStartDateEqualsEndDate_ThrowsArgumentException()
    {
        string cprNr = "011064-1522"; //Ulla
        string medicin = "Paracetamol";
@@ -751,7 +757,7 @@ public class ServiceTest
    
 
    [TestMethod]
-   public void KontrolAfDosis1()
+   public void ErDosisOverAnbefalet_WhenDoseIsBelowRecommended_ReturnsFalse()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -788,7 +794,7 @@ public class ServiceTest
    
 
    [TestMethod]
-   public void KontrolAfDosis2()
+   public void ErDosisOverAnbefalet_WhenDoseEqualsRecommended_ReturnsFalse()
    {
       
        //Arrange
@@ -827,7 +833,7 @@ public class ServiceTest
    
    
    [TestMethod]
-   public void KontrolAfDosis3()
+   public void ErDosisOverAnbefalet_WhenDoseExceedsRecommended_ReturnsTrue()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -860,7 +866,7 @@ public class ServiceTest
 
    
    [TestMethod]
-   public void KontrolAfDosis4()
+   public void OpretDagligSkaev_WhenTotalDoseIsBelowRecommended_CreatesOrdination()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -898,7 +904,7 @@ public class ServiceTest
    }
 
    [TestMethod]
-   public void KontrolAfDosis5()
+   public void ErDosisOverAnbefalet_WhenTotalDoseExceedsRecommended_ReturnsTrue()
    {
        //Arrange
        string cprNr = "011064-1522"; //Ulla
@@ -927,31 +933,11 @@ public class ServiceTest
        Assert.IsTrue(overAnbefalet);
        
    }
-/*
-   [TestMethod]
-   public void AfslutOprettelse1()
-   {
-       //Arrange
-
-
-       //Act
-
-       //Assert
-   }
+   
+   //AFSLUT OPRETTELSE AF DAGLIGSKÆV
 
    [TestMethod]
-   public void AfslutOprettelse2()
-   {
-       //Arrange
-
-
-       //Act
-
-       //Assert
-   }
-*/
-   [TestMethod]
-   public void AfslutOprettelse3()
+   public void OpretDagligSkaev_WhenValidDoseIsProvided_CreatesOrdinationWithCorrectDose()
    {
           //Arrange
        string cprNr = "011064-1522"; //Ulla
