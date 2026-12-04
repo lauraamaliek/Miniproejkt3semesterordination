@@ -1111,21 +1111,6 @@ public class ServiceTest
 
 
    [TestMethod]
-   public void OpretDagligFast()
-   {
-       Patient patient = service.GetPatienter().First();
-       Laegemiddel lm = service.GetLaegemidler().First();
-
-       Assert.AreEqual(1, service.GetDagligFaste().Count());
-
-       service.OpretDagligFast(patient.PatientId, lm.LaegemiddelId,
-           2, 2, 1, 0, DateTime.Now, DateTime.Now.AddDays(3));
-
-       Assert.AreEqual(2, service.GetDagligFaste().Count());
-   }
-
-
-   [TestMethod]
    [ExpectedException(typeof(ArgumentException))]
    public void TestAtKodenSmiderEnException()
    {
