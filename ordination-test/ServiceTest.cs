@@ -967,16 +967,6 @@ public class ServiceTest
        Assert.AreEqual(8,nyDagligSkæv.doser[0].tid.Hour);
    }
 /*
-   [TestMethod]
-   public void AfslutOprettelse4()
-   {
-       //Arrange
-
-
-       //Act
-
-       //Assert
-   }
 
    [TestMethod]
    public void OpretDagligFast()
