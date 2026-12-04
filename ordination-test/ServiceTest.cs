@@ -32,7 +32,7 @@ public class ServiceTest
     }
 
     [TestMethod]
-    public void PatientOgLægemiddel1()
+    public void GetPatienter_WhenPatientCPRExists_ReturnsMatchingPatient()
     {
         //Arrange
         string cprNr = "011064-1522";
@@ -50,7 +50,7 @@ public class ServiceTest
 
 
     [TestMethod]
-    public void PatientOgLægemiddel2()
+    public void GetPatienter_WhenPatientCPRDoesNotExist_ReturnsNull()
     {
         //Arrange
         string cprNr = "121001-6666";
@@ -64,7 +64,7 @@ public class ServiceTest
     }
 
     [TestMethod]
-    public void PatientOgLægemiddel3()
+    public void GetLaegemidler_WhenParacetamolExists_ReturnsParacetamol()
     {
         //Arrange
         string medicin = "Paracetamol";
@@ -77,7 +77,7 @@ public class ServiceTest
     }
 
     [TestMethod]
-    public void PatientOgLægemiddel4()
+    public void GetLaegemidler_WhenMedicineDoesNotExist_ReturnsNull()
     {
         //Arrange
         string medicin = "Panodil";
@@ -91,7 +91,7 @@ public class ServiceTest
     }
 
     [TestMethod]
-    public void PatientVægt1()
+    public void GetAnbefaletDosisPerDøgn_WhenPatientWeighs59_9Kg_ReturnsExpected8_985()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -115,7 +115,7 @@ public class ServiceTest
     }
     
     [TestMethod]
-    public void PatientVægt2()
+    public void GetAnbefaletDosisPerDøgn_WhenPatientWeighs24_9Kg_ReturnsExpected2_49()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -141,7 +141,7 @@ public class ServiceTest
     }
 
     [TestMethod]
-    public void PatientVægt3()
+    public void GetAnbefaletDosisPerDøgn_WhenPatientWeighs25Kg_ReturnsExpected3_75()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -167,7 +167,7 @@ public class ServiceTest
     }
     
     [TestMethod]
-    public void PatientVægt5()
+    public void GetAnbefaletDosisPerDøgn_WhenPatientWeighs120Kg_ReturnsExpected18()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -193,7 +193,7 @@ public class ServiceTest
     }
     
     [TestMethod]
-    public void PatientVægt6()
+    public void GetAnbefaletDosisPerDøgn_WhenPatientWeighs120_1Kg_ReturnsExpected19_216()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
@@ -219,7 +219,7 @@ public class ServiceTest
     }
     
     [TestMethod]
-    public void PatientVægt7()
+    public void GetAnbefaletDosisPerDøgn_WhenPatientWeighs135Kg_ReturnsExpected21_6()
     {
         //Arrange
         string cprNr = "011064-1522"; //Ulla
