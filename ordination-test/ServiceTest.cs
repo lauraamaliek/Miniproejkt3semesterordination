@@ -966,7 +966,7 @@ public class ServiceTest
        Assert.AreEqual(2,nyDagligSkæv.doser[0].antal);
        Assert.AreEqual(8,nyDagligSkæv.doser[0].tid.Hour);
    }
-/*
+
 
    [TestMethod]
    public void OpretDagligFast()
@@ -994,5 +994,5 @@ public class ServiceTest
        // så fejler testen.
 
        Console.WriteLine("Her kommer der ikke en exception. Testen fejler.");
-   }*/
+   }
 }
