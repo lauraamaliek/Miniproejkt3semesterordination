@@ -984,14 +984,32 @@ public class ServiceTest
 
 
    [TestMethod]
-   [ExpectedException(typeof(ArgumentNullException))]
+   [ExpectedException(typeof(ArgumentException))]
    public void TestAtKodenSmiderEnException()
    {
-       // Herunder skal man så kalde noget kode,
-       // der smider en exception.
+       string cprNr = "011064-1522"; //Ulla
+       string medicin = "Paracetamol";
 
-       // Hvis koden _ikke_ smider en exception,
-       // så fejler testen.
+       DateTime slut = new DateTime(2026, 12, 1);
+       DateTime start = new DateTime(2026, 12, 15);
+
+       Dosis[] doser =
+       { 
+           new Dosis(new DateTime(2026,12,1,8,0,0),2),
+           new Dosis(new DateTime(2026,12,1,8,0,0),1),
+           new Dosis(new DateTime(2026,12,1,8,0,0),3)
+       };
+       //Act 
+       Patient? patient = service.GetPatienter()
+           .FirstOrDefault(p => p.cprnr == cprNr);
+
+       Laegemiddel? laegemiddel = service.GetLaegemidler()
+           .FirstOrDefault(l => l.navn == medicin);
+
+
+       //Assert
+       service.OpretDagligSkaev(
+               patient.PatientId, laegemiddel.LaegemiddelId, doser, start, slut);
 
        Console.WriteLine("Her kommer der ikke en exception. Testen fejler.");
    }
