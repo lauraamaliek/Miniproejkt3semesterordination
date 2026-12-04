@@ -336,6 +336,148 @@ public class ServiceTest
         Assert.AreEqual(antalFør, service.GetPNs().Count);
 
     }
+    
+    [TestMethod]
+    public void AnvendOrdination_WhenDateIsWithinPeriod_RegistersDose()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
+        string medicin = "Paracetamol";
+
+        DateTime start = new DateTime(2026, 12, 1);
+        DateTime slut = new DateTime(2026, 12, 15);
+
+        Dato givningsdato = new Dato { dato = new DateTime(2026, 12, 5) };
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        PN nyPN = service.OpretPN(patient.PatientId, laegemiddel.LaegemiddelId, 2, start, slut);
+
+        //Act
+        string svar = service.AnvendOrdination(nyPN.OrdinationId, givningsdato);
+
+        //Assert
+        Assert.AreEqual("Dosis blev registreret", svar);
+        Assert.AreEqual(1, nyPN.getAntalGangeGivet());
+    }
+
+     [TestMethod]
+    public void AnvendOrdination_WhenDateEqualsStartDate_RegistersDose()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
+        string medicin = "Paracetamol";
+
+        DateTime start = new DateTime(2026, 12, 1);
+        DateTime slut = new DateTime(2026, 12, 15);
+
+        Dato givningsdato = new Dato { dato = new DateTime(2026, 12, 1) };
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        PN nyPN = service.OpretPN(patient.PatientId, laegemiddel.LaegemiddelId, 2, start, slut);
+
+        //Act
+        string svar = service.AnvendOrdination(nyPN.OrdinationId, givningsdato);
+
+        //Assert
+        Assert.AreEqual("Dosis blev registreret", svar);
+        Assert.AreEqual(1, nyPN.getAntalGangeGivet());
+    }
+
+    [TestMethod]
+    public void AnvendOrdination_WhenDateEqualsEndDate_ReturnsOutsidePeriodMessage()
+    {
+        //Arrange
+        //givDosis bruger "dato < slutDen", så slutdatoen tæller IKKE med
+        string cprNr = "011064-1522"; //Ulla
+        string medicin = "Paracetamol";
+
+        DateTime start = new DateTime(2026, 12, 1);
+        DateTime slut = new DateTime(2026, 12, 15);
+
+        Dato givningsdato = new Dato { dato = new DateTime(2026, 12, 15) };
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        PN nyPN = service.OpretPN(patient.PatientId, laegemiddel.LaegemiddelId, 2, start, slut);
+
+        //Act
+        string svar = service.AnvendOrdination(nyPN.OrdinationId, givningsdato);
+
+        //Assert
+        Assert.AreEqual("Datoen ligger uden for ordinationens gyldighedsperiode", svar);
+        Assert.AreEqual(0, nyPN.getAntalGangeGivet());
+    }
+
+    [TestMethod]
+    public void AnvendOrdination_WhenDateIsBeforeStartDate_ReturnsOutsidePeriodMessage()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
+        string medicin = "Paracetamol";
+
+        DateTime start = new DateTime(2026, 12, 1);
+        DateTime slut = new DateTime(2026, 12, 15);
+
+        Dato givningsdato = new Dato { dato = new DateTime(2026, 11, 30) };
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        PN nyPN = service.OpretPN(patient.PatientId, laegemiddel.LaegemiddelId, 2, start, slut);
+
+        //Act
+        string svar = service.AnvendOrdination(nyPN.OrdinationId, givningsdato);
+
+        //Assert
+        Assert.AreEqual("Datoen ligger uden for ordinationens gyldighedsperiode", svar);
+        Assert.AreEqual(0, nyPN.getAntalGangeGivet());
+    }
+
+    [TestMethod]
+    public void AnvendOrdination_WhenDateIsAfterEndDate_ReturnsOutsidePeriodMessage()
+    {
+        //Arrange
+        string cprNr = "011064-1522"; //Ulla
+        string medicin = "Paracetamol";
+
+        DateTime start = new DateTime(2026, 12, 1);
+        DateTime slut = new DateTime(2026, 12, 15);
+
+        Dato givningsdato = new Dato { dato = new DateTime(2026, 12, 20) };
+
+        Patient? patient = service.GetPatienter()
+            .FirstOrDefault(p => p.cprnr == cprNr);
+
+        Laegemiddel? laegemiddel = service.GetLaegemidler()
+            .FirstOrDefault(l => l.navn == medicin);
+
+        PN nyPN = service.OpretPN(patient.PatientId, laegemiddel.LaegemiddelId, 2, start, slut);
+
+        //Act
+        string svar = service.AnvendOrdination(nyPN.OrdinationId, givningsdato);
+
+        //Assert
+        Assert.AreEqual("Datoen ligger uden for ordinationens gyldighedsperiode", svar);
+        Assert.AreEqual(0, nyPN.getAntalGangeGivet());
+    }
+
 
 
 //OPRETTELSE AF DAGLIGFAST ORDINATION 
